@@ -1,0 +1,89 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: propertyops-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-propertyops}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-propertyops_secure_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-propertyops_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-propertyops} -d ${POSTGRES_DB:-propertyops_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: propertyops-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env.example
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-propertyops}:${POSTGRES_PASSWORD:-propertyops_secure_pass}@postgres:5432/${POSTGRES_DB:-propertyops_db}
+      N8N_BASE_URL: http://n8n:5678
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./documents:/app/documents
+      - ./logs:/app/logs
+    command: >
+      sh -c "alembic upgrade head &&
+             python scripts/seed_database.py &&
+             uvicorn backend.main:app --host 0.0.0.0 --port 8000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: propertyops-dashboard
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    env_file:
+      - .env.example
+    environment:
+      API_BASE_URL: http://backend:8000
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-propertyops}:${POSTGRES_PASSWORD:-propertyops_secure_pass}@postgres:5432/${POSTGRES_DB:-propertyops_db}
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./documents:/app/documents
+    command: streamlit run dashboard/app.py --server.port 8501 --server.address 0.0.0.0
+
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: propertyops-n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      N8N_HOST: localhost
+      N8N_PORT: 5678
+      N8N_PROTOCOL: http
+      GENERIC_TIMEZONE: UTC
+      PROPERTYOPS_API_URL: http://backend:8000
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./automation:/home/node/workflows
+
+volumes:
+  postgres_data:
+  n8n_data:

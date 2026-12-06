@@ -1,0 +1,61 @@
+{
+  "name": "AI PropertyOps - Daily Lease & Rent Automation",
+  "nodes": [
+    {
+      "parameters": { "rule": { "interval": [{ "field": "hours", "hoursInterval": 24 }] } },
+      "id": "daily-schedule",
+      "name": "Daily Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.PROPERTYOPS_API_URL || 'http://localhost:8000'}}/api/v1/leases/run-sweep",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{$env.PROPERTYOPS_API_TOKEN}}" }
+          ]
+        },
+        "options": { "retry": { "retryOnFail": true, "maxTries": 3, "waitBetweenTries": 3000 } }
+      },
+      "id": "run-lease-sweep",
+      "name": "Run Lease Renewal Sweep",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 220]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.PROPERTYOPS_API_URL || 'http://localhost:8000'}}/api/v1/payments/run-sweep",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{$env.PROPERTYOPS_API_TOKEN}}" }
+          ]
+        },
+        "options": { "retry": { "retryOnFail": true, "maxTries": 3, "waitBetweenTries": 3000 } }
+      },
+      "id": "run-rent-sweep",
+      "name": "Run Rent Reminder Sweep",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 380]
+    }
+  ],
+  "connections": {
+    "Daily Schedule Trigger": {
+      "main": [
+        [
+          { "node": "Run Lease Renewal Sweep", "type": "main", "index": 0 },
+          { "node": "Run Rent Reminder Sweep", "type": "main", "index": 0 }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

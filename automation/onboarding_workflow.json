@@ -1,0 +1,61 @@
+{
+  "name": "AI PropertyOps - Tenant Onboarding",
+  "nodes": [
+    {
+      "parameters": { "path": "propertyops-onboarding", "httpMethod": "POST", "responseMode": "lastNode" },
+      "id": "webhook-onboarding",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nif (!body.full_name || !body.email || !body.property_id) {\n  throw new Error('Missing required onboarding fields: full_name, email, property_id');\n}\nreturn [{ json: body }];"
+      },
+      "id": "validate-onboarding",
+      "name": "Validate Application Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.PROPERTYOPS_API_URL || 'http://localhost:8000'}}/api/v1/onboarding",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{$env.PROPERTYOPS_API_TOKEN}}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": { "retry": { "retryOnFail": true, "maxTries": 3, "waitBetweenTries": 2000 } }
+      },
+      "id": "create-onboarding",
+      "name": "Create Onboarding Application",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [700, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { status: 'AWAITING_HUMAN_APPROVAL', application_code: $json.application_code, id: $json.id } }];"
+      },
+      "id": "onboarding-complete",
+      "name": "Route to Human Approval Queue",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [940, 300]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": { "main": [[{ "node": "Validate Application Payload", "type": "main", "index": 0 }]] },
+    "Validate Application Payload": { "main": [[{ "node": "Create Onboarding Application", "type": "main", "index": 0 }]] },
+    "Create Onboarding Application": { "main": [[{ "node": "Route to Human Approval Queue", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

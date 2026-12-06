@@ -1,0 +1,91 @@
+{
+  "name": "AI PropertyOps - Maintenance Automation",
+  "nodes": [
+    {
+      "parameters": { "path": "propertyops-maintenance", "httpMethod": "POST", "responseMode": "lastNode" },
+      "id": "webhook-maintenance",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nif (!body.tenant_id || !body.property_id || !body.description) {\n  throw new Error('Missing required fields: tenant_id, property_id, description');\n}\nreturn [{ json: { ...body, trigger_source: 'n8n_webhook' } }];"
+      },
+      "id": "validate-input",
+      "name": "Validate Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.PROPERTYOPS_API_URL || 'http://localhost:8000'}}/api/v1/maintenance",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{$env.PROPERTYOPS_API_TOKEN}}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": { "retry": { "retryOnFail": true, "maxTries": 3, "waitBetweenTries": 2000 } }
+      },
+      "id": "call-fastapi-maintenance",
+      "name": "FastAPI AI Triage & Assignment",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [700, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            { "value1": "={{$json.priority}}", "operation": "equals", "value2": "CRITICAL" }
+          ]
+        }
+      },
+      "id": "route-critical",
+      "name": "Is Critical Priority?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [940, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { status: 'ESCALATED_TO_MANAGER', ticket_number: $json.ticket_number, priority: $json.priority } }];"
+      },
+      "id": "critical-handler",
+      "name": "Critical Escalation Logged",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1180, 200]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { status: 'AUTOMATED_TRIAGE_COMPLETE', ticket_number: $json.ticket_number, assigned_vendor_id: $json.assigned_vendor_id } }];"
+      },
+      "id": "standard-handler",
+      "name": "Standard Triage Complete",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1180, 400]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": { "main": [[{ "node": "Validate Input", "type": "main", "index": 0 }]] },
+    "Validate Input": { "main": [[{ "node": "FastAPI AI Triage & Assignment", "type": "main", "index": 0 }]] },
+    "FastAPI AI Triage & Assignment": { "main": [[{ "node": "Is Critical Priority?", "type": "main", "index": 0 }]] },
+    "Is Critical Priority?": {
+      "main": [
+        [{ "node": "Critical Escalation Logged", "type": "main", "index": 0 }],
+        [{ "node": "Standard Triage Complete", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

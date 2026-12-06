@@ -1,0 +1,21 @@
+id,property_code,name,address,city,state,postal_code,property_type,total_units,manager_name,manager_email,status
+838a0019-95a8-4c46-b524-44b6e5bd5467,PROP-001,Fowler Commons,433 Jill Springs,Austin,TX,78701,Residential,5,Kimberly Garza,manager1@propertyops.local,Active
+c4ab45fb-a2b4-4031-aa19-2d456f8be0ae,PROP-002,Johnson Towers,38908 Jennifer Squares,Dallas,TX,75201,Residential,5,Connie Lawrence,manager2@propertyops.local,Active
+a82f4fcd-5a6c-4741-af87-a03ac905ea67,PROP-003,Pacheco Residences,65423 Garcia Light,Denver,CO,80202,Residential,5,Ryan Munoz,manager3@propertyops.local,Active
+4b535964-dc74-4907-a4b1-3c690e495d7f,PROP-004,Roman Commons,161 Calderon River Suite 931,Phoenix,AZ,85001,Townhome,5,Darren Roberts,manager4@propertyops.local,Active
+7d733262-75a1-4e22-89ea-db02eca34532,PROP-005,Miller Apartments,64752 Kelly Skyway,Austin,TX,78701,Residential,5,Timothy Wong,manager5@propertyops.local,Active
+87ddd1ee-5d4f-438f-b8fa-a112398dedb3,PROP-006,Lynch Apartments,327 Nelson Route,Dallas,TX,75201,Mixed-Use,5,Colleen Nguyen,manager6@propertyops.local,Active
+b8960bbc-93fc-4bf7-bbe8-f0a63fe448e4,PROP-007,Tate Commons,05641 Robin Port,Denver,CO,80202,Residential,5,Emily Rios,manager7@propertyops.local,Active
+48e98677-f482-458c-aef6-8ca47318e202,PROP-008,Foster Commons,42388 Burgess Meadow Suite 532,Phoenix,AZ,85001,Residential,5,Ann Williams,manager8@propertyops.local,Active
+766c0420-07ac-4c18-9204-7130761bcc5b,PROP-009,Rodriguez Residences,691 James Mountain,Austin,TX,78701,Townhome,5,Tricia Valencia,manager9@propertyops.local,Active
+d1c4930d-fcf0-4566-9981-a2dfc1f09324,PROP-010,Smith Apartments,845 Kelly Estate,Dallas,TX,75201,Residential,5,Troy Liu,manager10@propertyops.local,Active
+aba08a61-c15d-4e97-9f25-b2371faf6490,PROP-011,Baker Apartments,148 Eric Track,Denver,CO,80202,Residential,5,Troy Nielsen,manager11@propertyops.local,Active
+24d3f594-08dc-4c86-b1ae-9595f5d08e6d,PROP-012,Sellers Apartments,0154 Brian Wells Apt. 171,Phoenix,AZ,85001,Mixed-Use,5,Kim Martinez,manager12@propertyops.local,Active
+a42e9f81-8343-4e85-8102-9df266935ea8,PROP-013,Keller Residences,8963 Jennifer Locks,Austin,TX,78701,Mixed-Use,5,Marie Kim DDS,manager13@propertyops.local,Active
+94e7786c-0a4e-467a-88fb-f9143471a70b,PROP-014,Martinez Apartments,50983 Adrian Station,Dallas,TX,75201,Mixed-Use,5,Crystal Whitehead,manager14@propertyops.local,Active
+e913630f-0f5b-4259-9c11-9093c016cc95,PROP-015,Heath Commons,347 Amber Stream,Denver,CO,80202,Residential,5,Laura Kennedy,manager15@propertyops.local,Active
+b6a0c103-8072-4eca-85bc-a5daba167b1f,PROP-016,Mueller Villas,11656 Owens Stream Apt. 106,Phoenix,AZ,85001,Mixed-Use,5,Rebecca Rodriguez,manager16@propertyops.local,Active
+b7de44b1-112f-4309-93c6-c75d32a8fb12,PROP-017,Lee Towers,62473 Scott Wall Apt. 080,Austin,TX,78701,Residential,5,Tammy Allison,manager17@propertyops.local,Active
+30f2ad87-4720-4448-a2d1-1d25c3a735ba,PROP-018,Martin Residences,3602 Smith Loaf Suite 746,Dallas,TX,75201,Mixed-Use,5,Monica Logan,manager18@propertyops.local,Active
+0ecdfec7-1b36-4c79-9232-c48995ed1c94,PROP-019,Stanley Commons,34309 Julie Centers Apt. 978,Denver,CO,80202,Residential,5,Kim Brown,manager19@propertyops.local,Active
+b5acf556-2951-4e61-8e8b-da8158d58576,PROP-020,Romero Villas,91361 Beth Canyon,Phoenix,AZ,85001,Residential,5,Jennifer Silva,manager20@propertyops.local,Active

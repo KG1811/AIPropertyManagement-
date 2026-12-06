@@ -1,0 +1,16 @@
+id,vendor_code,name,company_name,email,phone,specialty,service_city,is_available,active_workload,max_workload,hourly_rate,rating,emergency_capable
+3e7cf603-bd2c-44c9-b17b-c08f86336505,VND-001,Sara Hernandez,Smith-Miller Electrical,vendor1@vendors.local,+1-997-931-0324x1714,Electrical,Austin,True,0,5,80.78,4.53,True
+cd4e62eb-47ce-4343-84c8-78530dcb2099,VND-002,Deborah May,Lopez-Mcclure Plumbing,vendor2@vendors.local,(427)304-7743x490,Plumbing,Dallas,True,2,5,116.93,4.25,True
+1ceaf87b-f917-4678-b319-3cec6c3f62ca,VND-003,Gregg Weaver,"Perez, Brown and Hughes HVAC",vendor3@vendors.local,468.379.3741x60898,HVAC,Denver,True,1,5,110.05,4.82,True
+a9593c2b-39df-4f87-98cf-c93cce81a01d,VND-004,Joann Rush,Stanton and Sons Appliances,vendor4@vendors.local,(706)316-3294,Appliances,Phoenix,True,2,5,76.76,4.9,False
+0697c769-7ed7-417b-af00-0bb607f9fe4f,VND-005,Justin Arnold,Stone-Stark Security,vendor5@vendors.local,3993861622,Security & Access,Austin,True,2,5,109.23,4.2,False
+41670a54-99ee-4edc-9b77-7dab1f7bf1f0,VND-006,Ashlee Mitchell,"Beard, Humphrey and Baker General",vendor6@vendors.local,+1-279-897-0246x2996,General,Dallas,True,1,5,101.88,4.51,False
+5ac737f2-7be7-4747-90f1-4539e3095749,VND-007,Erin Young,"Alvarez, Adams and Watson Fire",vendor7@vendors.local,344-547-1324x75469,Fire & Gas Safety,Denver,True,1,5,123.44,4.79,True
+052b7973-3359-4cd3-acbe-61e323b3af33,VND-008,Thomas Russell,Malone-Camacho Electrical,vendor8@vendors.local,2824148628,Electrical,Phoenix,True,2,5,155.8,4.59,True
+b19a5ada-695b-4a2c-874f-4255ba7cfa7f,VND-009,Ross Hood,Johnson Inc Plumbing,vendor9@vendors.local,(934)457-8610x357,Plumbing,Austin,True,1,5,114.23,4.22,True
+4ec4bbc5-e4b1-48b8-a8bb-f741ef9836bc,VND-010,Karen Arnold,Martin-Kline HVAC,vendor10@vendors.local,001-814-206-0293x333,HVAC,Dallas,True,1,5,135.2,4.84,True
+5a4da056-7527-47eb-88d9-4b1202c4a911,VND-011,Tracy Fleming,Buck-Holland Appliances,vendor11@vendors.local,+1-503-949-4466x574,Appliances,Denver,True,2,5,89.85,4.57,False
+9e905112-6bab-4762-b414-1edcd944633b,VND-012,Joseph Hanson,"Garcia, Hunt and Bates Security",vendor12@vendors.local,(689)694-4171x545,Security & Access,Phoenix,True,0,5,163.26,4.63,False
+368063e7-e963-465e-999f-47e67896ea0e,VND-013,Tiffany Curtis,Hernandez and Sons General,vendor13@vendors.local,8968520744,General,Austin,True,1,5,128.27,4.73,False
+f0136f91-fa52-4234-95c6-3773a1a9fae6,VND-014,Andrew Erickson,"Cabrera, Cooper and Reeves Fire",vendor14@vendors.local,+1-487-758-4282x4172,Fire & Gas Safety,Dallas,True,0,5,132.85,4.31,True
+ea8f1cfd-b0ea-4558-a8f6-c4815412878e,VND-015,Courtney Walker,Fisher-Eaton Electrical,vendor15@vendors.local,(949)547-1709x991,Electrical,Denver,True,1,5,91.36,4.41,True
